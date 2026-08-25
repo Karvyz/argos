@@ -1,10 +1,10 @@
 [workspace]
 members = [
 	"crates/anima",
-	"crates/comms",
-	"crates/detector",
-	"crates/mock",
-	"crates/robot-controller",
+	"crates/oneiros",
+	"crates/retina",
+	"crates/synapse",
+	"crates/vessel",
 ]
 resolver = "3"
 

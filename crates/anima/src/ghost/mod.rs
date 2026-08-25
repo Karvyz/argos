@@ -2,10 +2,10 @@ use std::io::Write;
 
 use base64::Engine;
 use colored::Colorize;
-use comms::{Comms, Subscriber, topics::Voice};
 use futures::FutureExt;
 use rig_core::message::{Audio, Message};
 use rustyline_async::{Readline, ReadlineEvent};
+use synapse::{Subscriber, Synapse, topics::Voice};
 use tokio::sync::mpsc::Sender;
 
 use crate::{action::Action, ghost::llm::LLM};
@@ -21,11 +21,11 @@ pub struct Ghost {
 }
 
 impl Ghost {
-    pub async fn new(url: &str, tx: Sender<Action>, comms: Comms) -> Self {
+    pub async fn new(url: &str, tx: Sender<Action>, synapse: Synapse) -> Self {
         Ghost {
-            llm: LLM::new(url, tx.clone(), comms.clone()).await,
+            llm: LLM::new(url, tx.clone(), synapse.clone()).await,
             tx,
-            voice: comms
+            voice: synapse
                 .subscriber::<Voice>()
                 .await
                 .expect("Failed to subscribe to voice"),

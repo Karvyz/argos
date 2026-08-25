@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use comms::{Comms, MotorCommand, Publisher, topics::MotorCommands};
+use synapse::{MotorCommand, Publisher, Synapse, topics::MotorCommands};
 use tokio::{
     sync::mpsc,
     time::{MissedTickBehavior, interval},
@@ -17,8 +17,8 @@ pub struct Shell {
 }
 
 impl Shell {
-    pub async fn new(rx: mpsc::Receiver<Action>, comms: Comms) -> Self {
-        let motors = comms.publisher::<MotorCommands>().await.unwrap();
+    pub async fn new(rx: mpsc::Receiver<Action>, synapse: Synapse) -> Self {
+        let motors = synapse.publisher::<MotorCommands>().await.unwrap();
 
         Shell {
             motors,

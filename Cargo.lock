@@ -104,7 +104,6 @@ dependencies = [
  "anyhow",
  "base64 0.22.1",
  "colored",
- "comms",
  "futures",
  "glam",
  "hound",
@@ -113,6 +112,7 @@ dependencies = [
  "rustyline-async",
  "serde",
  "serde_json",
+ "synapse",
  "tokio",
  "xgo",
 ]
@@ -722,16 +722,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "comms"
-version = "0.1.0"
-dependencies = [
- "postcard",
- "serde",
- "thiserror 2.0.20",
- "zenoh",
-]
-
-[[package]]
 name = "compact_str"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1263,17 +1253,6 @@ dependencies = [
  "quote",
  "rustc_version",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "detector"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "comms",
- "image",
- "object_detector",
- "tokio",
 ]
 
 [[package]]
@@ -2942,16 +2921,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mock"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "comms",
- "image",
- "tokio",
-]
-
-[[package]]
 name = "monostate"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3470,6 +3439,16 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+
+[[package]]
+name = "oneiros"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "image",
+ "synapse",
+ "tokio",
+]
 
 [[package]]
 name = "oneshot"
@@ -4515,6 +4494,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "retina"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "image",
+ "object_detector",
+ "synapse",
+ "tokio",
+]
+
+[[package]]
 name = "rgb"
 version = "0.8.53"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4591,22 +4581,6 @@ checksum = "8d3e7aa0a681b232e7cd7f856a53b10603df88ca74b79a8d8088845185492e35"
 dependencies = [
  "array-init",
  "crossbeam",
-]
-
-[[package]]
-name = "robot-controller"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "comms",
- "cpal",
- "earshot",
- "libcamera",
- "thiserror 2.0.20",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "xgo",
 ]
 
 [[package]]
@@ -5387,6 +5361,16 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "synapse"
+version = "0.1.0"
+dependencies = [
+ "postcard",
+ "serde",
+ "thiserror 2.0.20",
+ "zenoh",
 ]
 
 [[package]]
@@ -6287,6 +6271,22 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "vessel"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "cpal",
+ "earshot",
+ "libcamera",
+ "synapse",
+ "thiserror 2.0.20",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "xgo",
+]
 
 [[package]]
 name = "walkdir"

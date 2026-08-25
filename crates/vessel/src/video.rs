@@ -1,7 +1,6 @@
 use std::time::Duration;
 
 use anyhow::Result;
-use comms::{CameraFrame, Comms, topics::CameraFrames};
 use libcamera::{
     camera::CameraConfigurationStatus,
     camera_manager::CameraManager,
@@ -13,14 +12,15 @@ use libcamera::{
     request::ReuseFlag,
     stream::StreamRole,
 };
+use synapse::{CameraFrame, Synapse, topics::CameraFrames};
 use tracing::{error, info, warn};
 
 // drm-fourcc does not have RG24 type yet, construct it from raw fourcc identifier
 const PIXEL_FORMAT_RG24: PixelFormat =
     PixelFormat::new(u32::from_le_bytes([b'R', b'G', b'2', b'4']), 0);
 
-pub async fn run(comms: Comms) -> Result<()> {
-    let publisher = comms
+pub async fn run(synapse: Synapse) -> Result<()> {
+    let publisher = synapse
         .publisher::<CameraFrames>()
         .await
         .inspect_err(|error| error!("failed to create camera publisher: {:?}", error))?;
@@ -142,7 +142,7 @@ fn capture_loop(tx: tokio::sync::mpsc::Sender<CameraFrame>) {
         let frame = CameraFrame {
             width,
             height,
-            fourcc: comms::RG24_FOURCC,
+            fourcc: synapse::RG24_FOURCC,
             sequence: seq,
             data: frame_data[..bytes_used].to_vec(),
         };

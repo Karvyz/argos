@@ -1,10 +1,11 @@
 [package]
-name = "mock"
+name = "retina"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 anyhow = "1"
-comms = { path = "../comms" }
 image = "0.25"
+object_detector = "0.5.2"
+synapse = { path = "../synapse" }
 tokio = { version = "1", features = ["full"] }

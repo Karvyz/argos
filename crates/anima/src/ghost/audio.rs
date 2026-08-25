@@ -1,4 +1,4 @@
-use comms::AudioFrame;
+use synapse::AudioFrame;
 
 pub(super) fn to_wav(frame: AudioFrame) -> Vec<u8> {
     let mut bytes = std::io::Cursor::new(Vec::new());
@@ -22,7 +22,7 @@ pub(super) fn to_wav(frame: AudioFrame) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::to_wav;
-    use comms::AudioFrame;
+    use synapse::AudioFrame;
 
     #[test]
     fn audio_frame_is_encoded_as_wav() {

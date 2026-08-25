@@ -11,11 +11,11 @@ use zenoh::{
 use crate::{Error, Topic};
 
 #[derive(Clone)]
-pub struct Comms {
+pub struct Synapse {
     session: Session,
 }
 
-impl Comms {
+impl Synapse {
     pub async fn open() -> Result<Self, Error> {
         let mut config = Config::default();
         config.insert_json5("scouting/multicast/ttl", "2")?;

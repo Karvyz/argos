@@ -1,12 +1,12 @@
 use anyhow::{Result, bail};
-use comms::{CameraFrame, Comms, RG24_FOURCC, topics::CameraFrames};
 use image::{DynamicImage, RgbImage};
 use object_detector::{DetectorType, ModelScale, ObjectDetector};
+use synapse::{CameraFrame, RG24_FOURCC, Synapse, topics::CameraFrames};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let comms = Comms::open().await?;
-    let subscriber = comms.subscriber::<CameraFrames>().await?;
+    let synapse = Synapse::open().await?;
+    let subscriber = synapse.subscriber::<CameraFrames>().await?;
 
     println!("Loading model...");
     let detector = ObjectDetector::from_hf(DetectorType::PromptFree)

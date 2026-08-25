@@ -1,15 +1,15 @@
-use comms::{AudioFrame, Comms, topics::SpeakerAudio};
 use kokoro_micro::TtsEngine;
+use synapse::{AudioFrame, Synapse, topics::SpeakerAudio};
 use tokio::sync::mpsc::{self, Sender};
 
 pub struct TTS {}
 
 impl TTS {
-    pub async fn run(comms: Comms) -> Sender<String> {
+    pub async fn run(synapse: Synapse) -> Sender<String> {
         let (tx, mut rx) = mpsc::channel::<String>(10);
         tokio::spawn(async move {
             let mut tts = TtsEngine::new().await.expect("TTS failed to load");
-            let speaker = comms
+            let speaker = synapse
                 .publisher::<SpeakerAudio>()
                 .await
                 .expect("Failed to open default audio stream");

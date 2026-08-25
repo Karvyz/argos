@@ -4,14 +4,14 @@ use std::{
 };
 
 use anyhow::Result;
-use comms::{Comms, topics::SpeakerAudio};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+use synapse::{Synapse, topics::SpeakerAudio};
 use tracing::{debug, error, info, warn};
 
 use crate::gate::SpeakerGate;
 
-pub async fn run(comms: Comms, gate: Arc<SpeakerGate>) -> Result<()> {
-    let subscriber = comms
+pub async fn run(synapse: Synapse, gate: Arc<SpeakerGate>) -> Result<()> {
+    let subscriber = synapse
         .subscriber::<SpeakerAudio>()
         .await
         .inspect_err(|error| error!("failed to create speaker subscriber: {:?}", error))?;
@@ -80,7 +80,7 @@ pub async fn run(comms: Comms, gate: Arc<SpeakerGate>) -> Result<()> {
     loop {
         let frame = match subscriber.recv().await {
             Ok(frame) => frame,
-            Err(comms::Error::InvalidPayload { .. }) => {
+            Err(synapse::Error::InvalidPayload { .. }) => {
                 debug!("ignoring invalid speaker payload");
                 continue;
             }

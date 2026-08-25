@@ -1,6 +1,5 @@
 use std::io::Write;
 
-use comms::Comms;
 use futures::StreamExt;
 use rig_core::{
     agent::{Agent, MultiTurnStreamItem, Text},
@@ -14,6 +13,7 @@ use rig_core::{
 use rustyline_async::SharedWriter;
 use serde::Deserialize;
 use serde_json::json;
+use synapse::Synapse;
 use tokio::sync::mpsc::{Sender, error::SendError};
 
 use crate::{action::Action, ghost::tts::TTS};
@@ -27,19 +27,19 @@ pub struct LLM {
 }
 
 impl LLM {
-    pub async fn new(url: &str, tx: Sender<Action>, comms: Comms) -> Self {
+    pub async fn new(url: &str, tx: Sender<Action>, synapse: Synapse) -> Self {
         let client = Client::from_url(url).unwrap();
-        let agent = Self::agent(&client, comms).await;
+        let agent = Self::agent(&client, synapse).await;
         Self { client, agent, tx }
     }
 
-    async fn agent(client: &Client, comms: Comms) -> Agent<CompletionModel> {
+    async fn agent(client: &Client, synapse: Synapse) -> Agent<CompletionModel> {
         let memory = InMemoryConversationMemory::new();
         client
             .agent(LLAMA_CPP)
             .memory(memory)
             .preamble(SYSTEM_PROMPT)
-            .tools(vec![Box::new(ToolTTS::new(TTS::run(comms).await))])
+            .tools(vec![Box::new(ToolTTS::new(TTS::run(synapse).await))])
             .default_max_turns(10)
             .build()
     }

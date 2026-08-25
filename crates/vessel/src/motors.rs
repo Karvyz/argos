@@ -1,10 +1,10 @@
 use anyhow::Result;
-use comms::{Comms, topics::MotorCommands};
+use synapse::{Synapse, topics::MotorCommands};
 use tracing::{debug, error, info};
 use xgo::{Motor, XgoDog};
 
-pub async fn run(comms: Comms) -> Result<()> {
-    let subscriber = comms
+pub async fn run(synapse: Synapse) -> Result<()> {
+    let subscriber = synapse
         .subscriber::<MotorCommands>()
         .await
         .inspect_err(|error| error!("failed to create motor subscriber: {:?}", error))?;
@@ -26,7 +26,7 @@ pub async fn run(comms: Comms) -> Result<()> {
     loop {
         let command = match subscriber.recv().await {
             Ok(command) => command,
-            Err(comms::Error::InvalidPayload { .. }) => {
+            Err(synapse::Error::InvalidPayload { .. }) => {
                 debug!("ignoring invalid motor command payload");
                 continue;
             }

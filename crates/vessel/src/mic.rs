@@ -1,8 +1,8 @@
 use anyhow::Result;
-use comms::{AudioFrame, Comms, topics::Voice};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use earshot::Detector;
 use std::sync::{Arc, mpsc};
+use synapse::{AudioFrame, Synapse, topics::Voice};
 use tracing::{debug, error, info};
 
 use crate::gate::SpeakerGate;
@@ -140,8 +140,8 @@ fn collapse_channels(interleaved: &[f32], channels: usize) -> Vec<f32> {
     mono
 }
 
-pub async fn run(comms: Comms, gate: Arc<SpeakerGate>) -> Result<()> {
-    let publisher = comms
+pub async fn run(synapse: Synapse, gate: Arc<SpeakerGate>) -> Result<()> {
+    let publisher = synapse
         .publisher::<Voice>()
         .await
         .inspect_err(|error| error!("failed to create voice publisher: {:?}", error))?;
