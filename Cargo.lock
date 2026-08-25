@@ -98,6 +98,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "anima"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "colored",
+ "comms",
+ "futures",
+ "glam",
+ "hound",
+ "kokoro-micro",
+ "rig-core",
+ "rustyline-async",
+ "serde",
+ "serde_json",
+ "tokio",
+ "xgo",
+]
+
+[[package]]
 name = "ansi-width"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -808,26 +828,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "affbf0190ed2caf063e3def54ff444b449371d55c58e513a95ab98eca50adb49"
 dependencies = [
  "unicode-segmentation",
-]
-
-[[package]]
-name = "core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "colored",
- "comms",
- "futures",
- "glam",
- "hound",
- "kokoro-micro",
- "rig-core",
- "rustyline-async",
- "serde",
- "serde_json",
- "tokio",
- "xgo",
 ]
 
 [[package]]

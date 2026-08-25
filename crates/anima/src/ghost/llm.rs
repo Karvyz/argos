@@ -16,7 +16,7 @@ use serde::Deserialize;
 use serde_json::json;
 use tokio::sync::mpsc::{Sender, error::SendError};
 
-use crate::{argos::Action, core::tts::TTS};
+use crate::{action::Action, ghost::tts::TTS};
 
 const SYSTEM_PROMPT: &str = "You are Argos, the robot dog. Act like a sort of Jarvis. Use the TTS tool as your only way to communicate.";
 

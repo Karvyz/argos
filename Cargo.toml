@@ -1,7 +1,7 @@
 [workspace]
 members = [
+	"crates/anima",
 	"crates/comms",
-	"crates/core",
 	"crates/detector",
 	"crates/mock",
 	"crates/robot-controller",

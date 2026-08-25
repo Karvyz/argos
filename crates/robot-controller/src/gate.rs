@@ -31,4 +31,3 @@ impl SpeakerGate {
         self.now_ns() < self.active_until_ns.load(Ordering::Relaxed)
     }
 }
-
