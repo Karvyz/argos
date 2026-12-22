@@ -61,6 +61,9 @@ impl Topic for SomaStates {
     const BUFFER: usize = 4;
 }
 
+pub const SOMA_LOG_KEY_EXPR: &str = "soma/log/*";
+pub const SOMA_LOG_BUFFER: usize = 256;
+
 #[cfg(feature = "alloc")]
 pub struct Voice;
 #[cfg(feature = "alloc")]
@@ -155,5 +158,28 @@ mod tests {
         );
         let decoded = SomaStates::decode(encoded).unwrap();
         assert_eq!(decoded, state);
+    }
+
+    #[test]
+    fn soma_log_level_key_expr_mapping() {
+        use crate::SomaLogLevel;
+
+        assert_eq!(
+            SomaLogLevel::from_key_expr("soma/log/debug"),
+            Some(SomaLogLevel::Debug)
+        );
+        assert_eq!(
+            SomaLogLevel::from_key_expr("soma/log/info"),
+            Some(SomaLogLevel::Info)
+        );
+        assert_eq!(
+            SomaLogLevel::from_key_expr("soma/log/warn"),
+            Some(SomaLogLevel::Warn)
+        );
+        assert_eq!(
+            SomaLogLevel::from_key_expr("soma/log/error"),
+            Some(SomaLogLevel::Error)
+        );
+        assert_eq!(SomaLogLevel::from_key_expr("soma/log/unknown"), None);
     }
 }

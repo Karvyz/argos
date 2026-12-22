@@ -4,6 +4,7 @@ members = [
 	"crates/oneiros",
 	"crates/retina",
 	"crates/synapse",
+	"crates/tether",
 	"crates/vessel",
 ]
 resolver = "3"

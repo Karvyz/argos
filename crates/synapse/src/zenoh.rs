@@ -8,7 +8,10 @@ use zenoh::{
     sample::Sample,
 };
 
-use crate::{Error, Topic};
+use crate::{
+    Error, SomaLogEntry, SomaLogLevel, Topic,
+    topics::{SOMA_LOG_BUFFER, SOMA_LOG_KEY_EXPR},
+};
 
 #[derive(Clone)]
 pub struct Synapse {
@@ -43,6 +46,16 @@ impl Synapse {
             topic: PhantomData,
         })
     }
+
+    pub async fn soma_log_subscriber(&self) -> Result<SomaLogSubscriber, Error> {
+        let handler = RingChannel::new(SOMA_LOG_BUFFER);
+        let inner = self
+            .session
+            .declare_subscriber(SOMA_LOG_KEY_EXPR)
+            .with(handler)
+            .await?;
+        Ok(SomaLogSubscriber { inner })
+    }
 }
 
 pub struct Publisher<T: Topic> {
@@ -66,5 +79,20 @@ impl<T: Topic> Subscriber<T> {
     pub async fn recv(&self) -> Result<T::Message, Error> {
         let sample = self.inner.recv_async().await?;
         T::decode(&sample.payload().to_bytes())
+    }
+}
+
+pub struct SomaLogSubscriber {
+    inner: ZenohSubscriber<RingChannelHandler<Sample>>,
+}
+
+impl SomaLogSubscriber {
+    pub async fn recv(&self) -> Result<SomaLogEntry, Error> {
+        let sample = self.inner.recv_async().await?;
+        let level = SomaLogLevel::from_key_expr(sample.key_expr().as_str())
+            .unwrap_or(SomaLogLevel::Info);
+        let payload = sample.payload().to_bytes();
+        let message = std::string::String::from_utf8_lossy(&payload).into_owned();
+        Ok(SomaLogEntry { level, message })
     }
 }

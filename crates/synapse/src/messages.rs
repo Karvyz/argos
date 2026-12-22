@@ -1,5 +1,5 @@
 #[cfg(feature = "alloc")]
-use alloc::vec::Vec;
+use alloc::{string::String, vec::Vec};
 use serde::{Deserialize, Serialize};
 
 pub const RG24_FOURCC: u32 = u32::from_le_bytes(*b"RG24");
@@ -119,4 +119,42 @@ pub struct CameraFrame {
     pub fourcc: u32,
     pub sequence: u32,
     pub data: Vec<u8>,
+}
+
+/// Severity level for UTF-8 log messages published by `soma` on `soma/log/{debug,info,warn,error}`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum SomaLogLevel {
+    Debug,
+    Info,
+    Warn,
+    Error,
+}
+
+impl SomaLogLevel {
+    pub fn from_key_expr(key: &str) -> Option<Self> {
+        match key {
+            "soma/log/debug" => Some(Self::Debug),
+            "soma/log/info" => Some(Self::Info),
+            "soma/log/warn" => Some(Self::Warn),
+            "soma/log/error" => Some(Self::Error),
+            _ => None,
+        }
+    }
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Debug => "DEBUG",
+            Self::Info => "INFO",
+            Self::Warn => "WARN",
+            Self::Error => "ERROR",
+        }
+    }
+}
+
+/// A single plain UTF-8 log entry published by `soma`.
+#[cfg(feature = "alloc")]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SomaLogEntry {
+    pub level: SomaLogLevel,
+    pub message: String,
 }

@@ -1,0 +1,12 @@
+[package]
+name = "tether"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1"
+crossterm = { version = "0.28", features = ["event-stream"] }
+futures = "0.3"
+ratatui = "0.29"
+synapse = { path = "../synapse" }
+tokio = { version = "1", features = ["full"] }
