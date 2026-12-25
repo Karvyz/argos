@@ -14,6 +14,8 @@ pub enum LinkEvent {
 }
 
 pub struct SomaLink {
+    /// Keep the Zenoh session open for the lifetime of all publishers and subscribers.
+    _synapse: Synapse,
     cmd_pub: Publisher<SomaCommands>,
     input_pub: Publisher<ControlInputs>,
     events_rx: mpsc::UnboundedReceiver<LinkEvent>,
@@ -55,9 +57,13 @@ impl SomaLink {
                         }
                     }
                     Err(err) => {
+                        let closed = matches!(err, synapse::Error::Transport(_));
                         let _ = state_tx.send(LinkEvent::Error(format!(
                             "soma/state recv error: {err}"
                         )));
+                        if closed {
+                            break;
+                        }
                     }
                 }
             }
@@ -73,15 +79,20 @@ impl SomaLink {
                         }
                     }
                     Err(err) => {
+                        let closed = matches!(err, synapse::Error::Transport(_));
                         let _ = log_tx.send(LinkEvent::Error(format!(
                             "soma/log recv error: {err}"
                         )));
+                        if closed {
+                            break;
+                        }
                     }
                 }
             }
         });
 
         Ok(Self {
+            _synapse: synapse,
             cmd_pub,
             input_pub,
             events_rx: rx,
