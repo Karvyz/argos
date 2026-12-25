@@ -3,17 +3,8 @@ name = "synapse"
 version = "0.1.0"
 edition = "2024"
 
-[features]
-default = ["std"]
-alloc = ["postcard/alloc", "serde/alloc"]
-std = [
-    "alloc",
-    "dep:zenoh",
-    "postcard/use-std",
-    "serde/std",
-]
-
 [dependencies]
-postcard = { version = "1", default-features = false }
-serde = { version = "1", default-features = false, features = ["derive"] }
-zenoh = { version = "1.9.0", optional = true }
+sema = { git = "https://github.com/Karvyz/sema", features = ["alloc"] }
+zenoh = "1.9.0"
+thiserror = "2"
+postcard = { version = "1", features = ["use-std"] }

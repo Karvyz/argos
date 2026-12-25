@@ -78,7 +78,7 @@ pub struct Subscriber<T: Topic> {
 impl<T: Topic> Subscriber<T> {
     pub async fn recv(&self) -> Result<T::Message, Error> {
         let sample = self.inner.recv_async().await?;
-        T::decode(&sample.payload().to_bytes())
+        Ok(T::decode(&sample.payload().to_bytes())?)
     }
 }
 
@@ -92,7 +92,7 @@ impl SomaLogSubscriber {
         let level = SomaLogLevel::from_key_expr(sample.key_expr().as_str())
             .unwrap_or(SomaLogLevel::Info);
         let payload = sample.payload().to_bytes();
-        let message = std::string::String::from_utf8_lossy(&payload).into_owned();
+        let message = String::from_utf8_lossy(&payload).into_owned();
         Ok(SomaLogEntry { level, message })
     }
 }
